@@ -340,7 +340,7 @@ Data Collection
 
 ## 👥 Authors
 
-Kelompok 3
+Kevin Febrian Widhiarta, Mohammad Tyas Subianto, Daris Ikhwana Khoir Suhaya
 
 ---
 
