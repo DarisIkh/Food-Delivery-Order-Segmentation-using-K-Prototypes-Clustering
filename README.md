@@ -2,28 +2,28 @@
 
 ## 📌 Project Overview
 
-Project ini bertujuan untuk melakukan **segmentasi order pengiriman makanan** berdasarkan karakteristik transaksi, perilaku pengiriman, dan atribut operasional menggunakan metode **K-Prototypes Clustering**.
+This project aims to segment food delivery orders based on transaction characteristics, delivery behavior, and operational attributes using the K-Prototypes Clustering method.
 
-Karena dataset terdiri dari kombinasi **numerical features** dan **categorical features**, algoritma **K-Prototypes** dipilih karena mampu menangani kedua tipe data secara bersamaan.
+Because the dataset consists of a combination of numeric and categorical features, the K-Prototypes algorithm was chosen because it can handle both data types simultaneously.
 
-Hasil clustering digunakan untuk mengidentifikasi pola order sehingga dapat membantu pengambilan keputusan bisnis seperti:
+Clustering results are used to identify order patterns to aid business decision-making, such as:
 
-- Optimasi delivery strategy
-- Segmentasi pelanggan/order
-- Monitoring performa operasional
+- Delivery strategy optimization
+- Customer/order segmentation
+- Operational performance monitoring
 - Pricing & promotion targeting
 
 ---
 
 ## 📂 Dataset
 
-Dataset yang digunakan:
+Dataset used:
 
 **Talabat Enhanced Orders Dataset**
 
-Dataset berisi informasi terkait:
+Dataset contains information related to:
 
-- Order detail
+- Order details
 - Customer & restaurant location
 - Driver information
 - Payment method
@@ -53,7 +53,7 @@ Dataset berisi informasi terkait:
 
 ### 1. Data Acquisition
 
-Dataset diunduh menggunakan `gdown` dari Google Drive.
+The dataset is downloaded using `gdown` from Google Drive.
 
 ```python
 gdown.download(url, output)
@@ -63,7 +63,7 @@ gdown.download(url, output)
 
 ### 2. Data Understanding
 
-Tahapan eksplorasi awal:
+Initial exploration stages:
 
 - Dataset shape
 - Data types
@@ -75,23 +75,23 @@ Tahapan eksplorasi awal:
 
 ### 3. Exploratory Data Analysis (EDA)
 
-Analisis visual meliputi:
+Visual analysis includes:
 
-- Histogram distribusi numerical features
-- Boxplot outlier detection
-- Countplot categorical features
-- Scatterplot hubungan antar variabel:
-  - Distance vs Duration
-  - Price vs Duration
+- Histogram of numerical feature distribution
+- Boxplot of outlier detection
+- Countplot of categorical features
+- Scatterplot of relationships between variables:
+- Distance vs. Duration
+- Price vs. Duration
 - Delivery duration comparison:
-  - berdasarkan traffic level
-  - berdasarkan driver vehicle
+- based on traffic level
+- based on driver vehicle
 
 ---
 
 ### 4. Data Preprocessing
 
-Kolom yang tidak relevan dihapus:
+Irrelevant columns Deleted:
 
 ```text
 Order_ID
@@ -111,11 +111,11 @@ Delivery_Time
 
 ### 5. Feature Engineering
 
-Beberapa fitur baru dibuat untuk meningkatkan kualitas clustering.
+Several new features have been created to improve clustering quality.
 
 ### Time Period Classification
 
-`Order_Time` dikonversi menjadi kategori waktu:
+`Order_Time` is converted into time categories:
 
 - Morning
 - Afternoon
@@ -128,19 +128,19 @@ Beberapa fitur baru dibuat untuk meningkatkan kualitas clustering.
 ### Delivery Speed
 
 ```python
-Delivery_Speed = Delivery_Distance_km / Delivery_Duration_Minutes
+Delivery_Speed ​​= Delivery_Distance_km / Delivery_Duration_Minutes
 ```
 
 ---
 
 ### Late Delivery Indicator
 
-Order dikategorikan:
+Orders are categorized:
 
 - `Normal`
 - `Late`
 
-Berdasarkan kuartil ke-3 (`Q3`) dari `Delivery_Duration_Minutes`.
+Based on the 3rd quartile (`Q3`) of `Delivery_Duration_Minutes`.
 
 ---
 
@@ -167,7 +167,7 @@ Berdasarkan kuartil ke-3 (`Q3`) dari `Delivery_Duration_Minutes`.
 
 ### 7. Data Transformation
 
-Numerical features dinormalisasi menggunakan:
+Numerical features are normalized using:
 
 ```python
 StandardScaler()
@@ -175,27 +175,27 @@ StandardScaler()
 
 ---
 
-### 8. Determine Optimal Number of Clusters
+### 8. Determine the Optimal Number of Clusters
 
-Menggunakan **Elbow Method** pada rentang:
+Using the **Elbow Method** in the range:
 
 ```python
-k = 2 sampai 6
+k = 2 to 6
 ```
 
-Visualisasi cost digunakan untuk menentukan jumlah cluster optimal.
+Cost visualization is used to determine the optimal number of clusters.
 
 ---
 
 ### 9. K-Prototypes Clustering
 
-Model final:
+Final model:
 
 ```python
-KPrototypes(
-    n_clusters=4,
-    init="Cao",
-    random_state=42
+KPrototypes( 
+n_clusters=4, 
+init="Cao", 
+random_state=42
 )
 ```
 
@@ -203,10 +203,10 @@ KPrototypes(
 
 ## 📊 Clustering Results
 
-Terbentuk **4 cluster utama**:
+**4 main clusters** were formed:
 
-| Cluster | Label |
-|---------|-------|
+| Clusters | Labels |
+|--------|-------|
 | 0 | Low Value Short Distance Delivery |
 | 1 | High Value Efficient Delivery |
 | 2 | High Value High Duration Delivery |
@@ -216,31 +216,31 @@ Terbentuk **4 cluster utama**:
 
 ## 📈 Visualization
 
-Visualisasi hasil clustering:
+Visualization of clustering results:
 
 ### Scatter Plot
 
-- Delivery Distance vs Delivery Duration
-- Total Price vs Delivery Duration
-- Quantity vs Total Price
+- Delivery Distance vs. Delivery Duration
+- Total Price vs. Delivery Duration
+- Quantity vs. Total Price
 
 ---
 
 ### PCA Visualization
 
-Reduksi dimensi menggunakan:
+Dimension reduction using:
 
 ```python
 PCA(n_components=2)
 ```
 
-Untuk melihat separasi cluster.
+To see cluster separation.
 
 ---
 
 ### Cluster Profiling
 
-Analisis profil cluster:
+Cluster profile analysis:
 
 - Mean numerical features
 - Order status distribution
@@ -251,7 +251,7 @@ Analisis profil cluster:
 
 ### Heatmap Cluster Profile
 
-Visualisasi karakteristik numerik tiap cluster.
+Visualization of the numerical characteristics of each cluster.
 
 ---
 
@@ -267,7 +267,7 @@ kmodes
 gdown
 ```
 
-Install dependency:
+Install dependencies:
 
 ```bash
 pip install pandas numpy matplotlib seaborn scikit-learn kmodes gdown
@@ -303,47 +303,18 @@ jupyter notebook
 Open:
 
 ```text
-Source Code Kelompok 3 Progress.ipynb
+Source Group Code 3 Progress.ipynb
 ```
 
 ---
 
 ## 💡 Business Insights
 
-Contoh insight yang dapat diperoleh:
+Examples of insights that can be gained:
 
-- Identifikasi order bernilai tinggi dengan delivery efisien
-- Menemukan cluster order dengan risiko keterlambatan tinggi
-- Menyesuaikan alokasi driver berdasarkan tipe order
-- Menentukan strategi promosi untuk segmen tertentu
-- Optimasi SLA delivery berdasarkan pola cluster
-
----
-
-## 📌 Methodology Summary
-
-```text
-Data Collection
-→ Data Understanding
-→ EDA
-→ Data Cleaning
-→ Feature Engineering
-→ Feature Selection
-→ Scaling
-→ Elbow Method
-→ K-Prototypes Clustering
-→ Cluster Profiling
-→ Business Interpretation
-```
-
----
-
-## 👥 Authors
-
-Kevin Febrian Widhiarta, Mohammad Tyas Subianto, Daris Ikhwana Khoir Suhaya
-
----
-
-## License
-
-This project is for educational purposes.
+- Identify high-value orders with efficient delivery
+- Identify order clusters with a high risk of delay
+- Adjust driver allocation based on order type
+- Determine promotional strategies for specific segments
+- Optimize delivery SLAs
+- 
