@@ -180,7 +180,7 @@ StandardScaler()
 Using the **Elbow Method** in the range:
 
 ```python
-k = 2 to 6
+k = 2 to 10
 ```
 
 Cost visualization is used to determine the optimal number of clusters.
