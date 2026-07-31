@@ -307,14 +307,3 @@ Source Group Code 3 Progress.ipynb
 ```
 
 ---
-
-## 💡 Business Insights
-
-Examples of insights that can be gained:
-
-- Identify high-value orders with efficient delivery
-- Identify order clusters with a high risk of delay
-- Adjust driver allocation based on order type
-- Determine promotional strategies for specific segments
-- Optimize delivery SLAs
-- 
