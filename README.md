@@ -1,5 +1,11 @@
 # Food Delivery Order Segmentation using K-Prototypes Clustering
 
+Authors:
+
+Muhammad Tyas Subianto
+
+Daris Ikhwana Khoir Suhaya
+
 ## 📌 Project Overview
 
 This project aims to segment food delivery orders based on transaction characteristics, delivery behavior, and operational attributes using the K-Prototypes Clustering method.
