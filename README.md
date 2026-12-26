@@ -1,10 +1,6 @@
 # Food Delivery Order Segmentation using K-Prototypes Clustering
 
-Authors:
-
-Muhammad Tyas Subianto
-
-Daris Ikhwana Khoir Suhaya
+Authors: Muhammad Tyas Subianto, Daris Ikhwana Khoir Suhaya
 
 ## 📌 Project Overview
 
